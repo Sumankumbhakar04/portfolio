@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,7 +8,7 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
@@ -17,347 +17,484 @@
 </head>
 <body>
 
-    <!-- Realistic Rain & Thunderstorm Canvas -->
-    <canvas id="stormCanvas" aria-hidden="true"></canvas>
+    <!-- Live Realistic Atmosphere Canvas (Rain, Lightning, Clouds, Ocean Waves) -->
+    <canvas id="atmosphereCanvas" aria-hidden="true"></canvas>
 
     <!-- Loading Screen -->
     <div id="loader">
-        <div class="loader-content">
-            <div class="spinner"></div>
+        <div class="loader-box">
+            <div class="loader-ring"></div>
             <h2>Suman<span>.dev</span></h2>
-            <p>Loading Portfolio...</p>
+            <p>Preparing workspace &amp; live atmosphere...</p>
         </div>
     </div>
 
-    <!-- Navigation -->
-    <nav class="navbar">
-        <a href="#home" class="logo">Suman<span>.dev</span></a>
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <a href="#home" class="logo">
+            <span class="logo-dot"></span>Suman<span>.dev</span>
+        </a>
 
-        <ul class="nav-links" id="navLinks">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
+        <nav>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
 
-        <div class="nav-actions">
-            <button id="stormToggle" class="storm-btn" title="Toggle Rain & Thunderstorm">
-                <i class="fa-solid fa-cloud-bolt"></i>
-                <span>Storm: ON</span>
+        <div class="nav-controls">
+            <!-- Theme Toggle (Dark / White Mode) -->
+            <button id="themeToggle" class="control-btn" title="Switch White / Dark Theme" aria-label="Switch Theme">
+                <i class="fa-solid fa-sun"></i>
+                <span class="btn-label">White</span>
             </button>
-            <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">
+
+            <!-- Audio Mute / Unmute -->
+            <button id="audioToggle" class="control-btn audio-muted" title="Mute / Unmute Rain & Ocean Sound" aria-label="Toggle Sound">
+                <i class="fa-solid fa-volume-xmark"></i>
+                <span class="btn-label">Muted</span>
+            </button>
+
+            <!-- Soundscape Selector (Rain + Ocean / Rain / Ocean) -->
+            <button id="soundModeBtn" class="control-btn" title="Switch Sound & Effect Mode" aria-label="Switch Atmosphere Mode">
+                <i class="fa-solid fa-cloud-showers-water"></i>
+                <span class="btn-label">Rain + Sea</span>
+            </button>
+
+            <!-- Mobile Hamburger -->
+            <button id="menuToggle" class="menu-toggle" aria-label="Open Navigation Menu">
                 <i class="fa-solid fa-bars"></i>
             </button>
         </div>
-    </nav>
+    </header>
 
-    <!-- Hero Section -->
-    <section class="hero" id="home">
-        <div class="hero-content">
-            <div class="profile-ring">
-                <img src="images/profile.jpg" alt="Suman Kumbhakar" class="profile">
-            </div>
+    <!-- Floating Quick FX Pause Toggle -->
+    <button id="fxToggle" class="fx-pill" title="Toggle Live Weather Visuals">
+        <i class="fa-solid fa-bolt"></i>
+        <span>Live FX: ON</span>
+    </button>
 
-            <span class="hero-badge">
-                <i class="fa-solid fa-bolt"></i> IIT Madras (BS Electronic Systems) • SKBU (B.Sc Zoology)
-            </span>
+    <main>
+        <!-- HERO SECTION -->
+        <section class="hero" id="home">
+            <div class="container hero-grid">
+                <div class="hero-text reveal">
+                    <div class="status-pill">
+                        <span class="pulse-dot"></span>
+                        Open to Collaborations, Projects &amp; Research
+                    </div>
 
-            <h1>Hi, I'm <span>Suman Kumbhakar</span></h1>
-            <h3>Student | Programmer | Web Developer</h3>
-            <p>I build clean web applications, explore electronics & scientific research, and turn ideas into working code.</p>
+                    <h1>Hi, I'm <span class="gradient-text">Suman Kumbhakar</span></h1>
 
-            <div class="buttons">
-                <a href="#projects" class="btn btn-primary">
-                    <i class="fa-solid fa-code"></i> View My Work
-                </a>
-                <a href="assets/resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-                    <i class="fa-solid fa-eye"></i> View Resume
-                </a>
-                <a href="assets/resume.pdf" download="Suman_Kumbhakar_Resume.pdf" class="btn btn-outline">
-                    <i class="fa-solid fa-download"></i> Download Resume
-                </a>
-            </div>
-        </div>
-    </section>
+                    <div class="typing-line">
+                        <span class="mono-prefix">&gt;_</span>
+                        <span id="typedText"></span><span class="cursor">|</span>
+                    </div>
 
-    <!-- About Section -->
-    <section id="about" class="section">
-        <div class="container">
-            <h2 class="section-heading">About <span>Me</span></h2>
-
-            <div class="about-grid">
-                <div class="about-card">
-                    <p>
-                        Hi, I am a student pursuing a <strong>BS in Electronic Systems at IIT Madras</strong> alongside a <strong>B.Sc (Hons) in Zoology from SKBU</strong>.
+                    <p class="hero-desc">
+                        Dual-degree student pursuing a <strong>BS in Electronic Systems at IIT Madras</strong> and a <strong>B.Sc (Hons) in Zoology at SKBU</strong>. I build responsive web applications, write clean Python &amp; C code, and bridge science with modern technology.
                     </p>
-                    <p>
-                        I am a motivated and ambitious student with a strong passion for science, technology, coding, and research. I enjoy exploring new ideas, learning how systems work, and developing practical skills to solve real-world problems across computer science, biology, physics, and electronics.
-                    </p>
-                    <p>
-                        I believe continuous learning is the foundation of personal and professional growth. I regularly challenge myself to master new concepts, solve coding problems, and build useful digital projects that connect science, technology, and innovation.
-                    </p>
-                    <p>
-                        My long-term goal is to build a meaningful career where I can conduct impactful research, create innovative solutions, and collaborate with curious minds.
-                    </p>
-                </div>
 
-                <div class="about-highlights">
-                    <div class="highlight-box">
-                        <i class="fa-solid fa-microchip"></i>
-                        <h4>IIT Madras</h4>
-                        <p>BS in Electronic Systems</p>
-                    </div>
-                    <div class="highlight-box orange">
-                        <i class="fa-solid fa-dna"></i>
-                        <h4>SKBU</h4>
-                        <p>B.Sc (Hons) in Zoology</p>
-                    </div>
-                    <div class="highlight-box">
-                        <i class="fa-solid fa-laptop-code"></i>
-                        <h4>Developer</h4>
-                        <p>Web, Python & C Programming</p>
-                    </div>
-                    <div class="highlight-box orange">
-                        <i class="fa-solid fa-flask"></i>
-                        <h4>Research Mindset</h4>
-                        <p>Science, Logic & Innovation</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section id="skills" class="section">
-        <div class="container">
-            <h2 class="section-heading">My <span>Skills</span></h2>
-
-            <div class="skills-wrapper">
-                <div class="skill">
-                    <div class="skill-header">
-                        <span><i class="fa-brands fa-html5"></i> HTML5</span>
-                        <span class="percent">95%</span>
-                    </div>
-                    <div class="bar"><div class="progress" data-width="95%"></div></div>
-                </div>
-
-                <div class="skill">
-                    <div class="skill-header">
-                        <span><i class="fa-brands fa-css3-alt"></i> CSS3</span>
-                        <span class="percent">90%</span>
-                    </div>
-                    <div class="bar"><div class="progress" data-width="90%"></div></div>
-                </div>
-
-                <div class="skill">
-                    <div class="skill-header">
-                        <span><i class="fa-brands fa-js"></i> JavaScript</span>
-                        <span class="percent">80%</span>
-                    </div>
-                    <div class="bar"><div class="progress" data-width="80%"></div></div>
-                </div>
-
-                <div class="skill">
-                    <div class="skill-header">
-                        <span><i class="fa-brands fa-python"></i> Python</span>
-                        <span class="percent">92%</span>
-                    </div>
-                    <div class="bar"><div class="progress" data-width="92%"></div></div>
-                </div>
-
-                <div class="skill">
-                    <div class="skill-header">
-                        <span><i class="fa-solid fa-terminal"></i> C Programming</span>
-                        <span class="percent">85%</span>
-                    </div>
-                    <div class="bar"><div class="progress" data-width="85%"></div></div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Projects / Development Showcase Section -->
-    <section id="projects" class="section">
-        <div class="container">
-            <h2 class="section-heading">My <span>Projects</span></h2>
-            <p class="section-subtitle">Click any project below to view the live deployment or inspect the source code directly on GitHub.</p>
-
-            <div class="projects-grid">
-                <!-- Project 1 -->
-                <article class="project-card">
-                    <div class="project-top">
-                        <div class="project-icon"><i class="fa-solid fa-globe"></i></div>
-                        <span class="project-tag">Web Dev</span>
-                    </div>
-                    <h3>Interactive Portfolio Website</h3>
-                    <p>Responsive personal portfolio featuring an HTML5 Canvas rain & thunderstorm engine, animated skill meters, resume viewer, and direct email contact.</p>
-                    <div class="tech-stack">
-                        <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Canvas</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://sumankumbhakar04.github.io/" target="_blank" rel="noopener noreferrer" class="btn-card live">
-                            <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
+                    <div class="hero-buttons">
+                        <a href="#projects" class="btn btn-orange">
+                            <i class="fa-solid fa-rocket"></i> Explore My Work
                         </a>
-                        <a href="https://github.com/Sumankumbhakar04" target="_blank" rel="noopener noreferrer" class="btn-card code">
-                            <i class="fa-brands fa-github"></i> Source Code
+                        <a href="assets/resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-green">
+                            <i class="fa-solid fa-file-pdf"></i> View Resume
+                        </a>
+                        <a href="assets/resume.pdf" download="Suman_Kumbhakar_Resume.pdf" class="btn btn-outline">
+                            <i class="fa-solid fa-download"></i> Download CV
                         </a>
                     </div>
-                </article>
 
-                <!-- Project 2 -->
-                <article class="project-card">
-                    <div class="project-top">
-                        <div class="project-icon orange"><i class="fa-brands fa-python"></i></div>
-                        <span class="project-tag orange">Python</span>
-                    </div>
-                    <h3>Python Automation & Utility Suite</h3>
-                    <p>Collection of Python scripts and tools built for problem-solving, data handling, and everyday workflow automation.</p>
-                    <div class="tech-stack">
-                        <span>Python</span><span>CLI</span><span>Automation</span>
-                    </div>
-                    <div class="project-links">
-                        <!-- Replace with your specific repo URL once published -->
-                        <a href="https://github.com/Sumankumbhakar04?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn-card live">
-                            <i class="fa-solid fa-arrow-up-right-from-square"></i> View Project
-                        </a>
-                        <a href="https://github.com/Sumankumbhakar04?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn-card code">
-                            <i class="fa-brands fa-github"></i> GitHub Repo
-                        </a>
-                    </div>
-                </article>
-
-                <!-- Project 3 -->
-                <article class="project-card">
-                    <div class="project-top">
-                        <div class="project-icon"><i class="fa-solid fa-microchip"></i></div>
-                        <span class="project-tag">Electronics</span>
-                    </div>
-                    <h3>Electronic Systems Lab & Calculators</h3>
-                    <p>Digital logic, circuit analysis utilities, and academic projects developed alongside my BS in Electronic Systems at IIT Madras.</p>
-                    <div class="tech-stack">
-                        <span>Electronics</span><span>C</span><span>Python</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://github.com/Sumankumbhakar04?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn-card live">
-                            <i class="fa-solid fa-arrow-up-right-from-square"></i> View Project
-                        </a>
-                        <a href="https://github.com/Sumankumbhakar04?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn-card code">
-                            <i class="fa-brands fa-github"></i> GitHub Repo
-                        </a>
-                    </div>
-                </article>
-
-                <!-- Project 4 -->
-                <article class="project-card">
-                    <div class="project-top">
-                        <div class="project-icon orange"><i class="fa-solid fa-code-branch"></i></div>
-                        <span class="project-tag orange">Algorithms</span>
-                    </div>
-                    <h3>DSA & Competitive Programming</h3>
-                    <p>Structured solutions to algorithmic challenges in C and Python, tracking progress across data structures and problem-solving patterns.</p>
-                    <div class="tech-stack">
-                        <span>C</span><span>Python</span><span>LeetCode</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://leetcode.com/u/sumankumbhakar04/" target="_blank" rel="noopener noreferrer" class="btn-card live">
-                            <i class="fa-solid fa-laptop-code"></i> LeetCode Profile
-                        </a>
-                        <a href="https://github.com/Sumankumbhakar04" target="_blank" rel="noopener noreferrer" class="btn-card code">
-                            <i class="fa-brands fa-github"></i> GitHub
-                        </a>
-                    </div>
-                </article>
-            </div>
-
-            <div class="more-projects">
-                <a href="https://github.com/Sumankumbhakar04?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                    <i class="fa-brands fa-github"></i> See All My Development on GitHub
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="section">
-        <div class="container">
-            <h2 class="section-heading">Contact <span>Me</span></h2>
-            <p class="section-subtitle">Have a project idea, collaboration, or question? Send me a message directly below.</p>
-
-            <div class="contact-grid">
-                <!-- Direct Email Form (Powered by FormSubmit.co - works on GitHub Pages) -->
-                <form class="contact-form" action="https://formsubmit.co/sumankumbhakar04@gmail.com" method="POST">
-                    <!-- FormSubmit Configuration -->
-                    <input type="hidden" name="_subject" value="New Message from Portfolio Website!">
-                    <input type="hidden" name="_captcha" value="false">
-                    <input type="hidden" name="_template" value="table">
-
-                    <div class="form-group">
-                        <label for="name">Your Name</label>
-                        <input type="text" id="name" name="name" placeholder="Enter your name" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="email">Your Email</label>
-                        <input type="email" id="email" name="email" placeholder="you@example.com" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="message">Message</label>
-                        <textarea id="message" name="message" rows="5" placeholder="Write your message here..." required></textarea>
-                    </div>
-
-                    <button type="submit" class="btn btn-primary full-width">
-                        <i class="fa-solid fa-paper-plane"></i> Send Message Directly
-                    </button>
-                </form>
-
-                <!-- Direct Info & Branded Social Icons -->
-                <div class="contact-info-card">
-                    <h3>Let's Connect</h3>
-                    <p>You can also email me directly or reach out on any of my platforms below.</p>
-
-                    <a href="mailto:sumankumbhakar04@gmail.com" class="direct-email-box">
-                        <i class="fa-solid fa-envelope"></i>
-                        <div>
-                            <span>Direct Email</span>
-                            <strong>sumankumbhakar04@gmail.com</strong>
+                    <div class="hero-quick-stats">
+                        <div class="stat">
+                            <strong>IIT Madras</strong>
+                            <span>BS Electronic Systems</span>
                         </div>
-                    </a>
+                        <div class="stat">
+                            <strong>SKBU</strong>
+                            <span>B.Sc (Hons) Zoology</span>
+                        </div>
+                        <div class="stat">
+                            <strong>5+ Core</strong>
+                            <span>Tech &amp; Code Stacks</span>
+                        </div>
+                    </div>
+                </div>
 
-                    <div class="social-grid">
-                        <a href="https://github.com/Sumankumbhakar04" target="_blank" rel="noopener noreferrer" class="social-item github" aria-label="GitHub">
-                            <i class="fa-brands fa-github"></i><span>GitHub</span>
-                        </a>
-                        <a href="https://www.linkedin.com/in/suman-kumbhakar/" target="_blank" rel="noopener noreferrer" class="social-item linkedin" aria-label="LinkedIn">
-                            <i class="fa-brands fa-linkedin-in"></i><span>LinkedIn</span>
-                        </a>
-                        <a href="https://www.instagram.com/sumankumbhakar04/" target="_blank" rel="noopener noreferrer" class="social-item instagram" aria-label="Instagram">
-                            <i class="fa-brands fa-instagram"></i><span>Instagram</span>
-                        </a>
-                        <a href="https://www.facebook.com/sumankumbhakar04/" target="_blank" rel="noopener noreferrer" class="social-item facebook" aria-label="Facebook">
-                            <i class="fa-brands fa-facebook-f"></i><span>Facebook</span>
-                        </a>
-                        <a href="https://x.com/Suman00004" target="_blank" rel="noopener noreferrer" class="social-item twitter" aria-label="X Twitter">
-                            <i class="fa-brands fa-x-twitter"></i><span>X / Twitter</span>
-                        </a>
-                        <a href="https://www.youtube.com/@sumankumbhakar04" target="_blank" rel="noopener noreferrer" class="social-item youtube" aria-label="YouTube">
-                            <i class="fa-brands fa-youtube"></i><span>YouTube</span>
-                        </a>
-                        <a href="https://leetcode.com/u/sumankumbhakar04/" target="_blank" rel="noopener noreferrer" class="social-item leetcode" aria-label="LeetCode">
-                            <i class="fa-solid fa-code"></i><span>LeetCode</span>
-                        </a>
-                        <a href="https://www.chess.com/member/sumankumbhakar04" target="_blank" rel="noopener noreferrer" class="social-item chess" aria-label="Chess.com">
-                            <i class="fa-solid fa-chess-knight"></i><span>Chess.com</span>
-                        </a>
+                <div class="hero-visual reveal">
+                    <div class="profile-frame">
+                        <img src="images/profile.jpg" alt="Suman Kumbhakar" class="profile-img">
+                        <div class="floating-chip chip-top">
+                            <i class="fa-solid fa-microchip"></i> Electronics &amp; Code
+                        </div>
+                        <div class="floating-chip chip-bottom">
+                            <i class="fa-solid fa-dna"></i> Science &amp; Research
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section id="about" class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-eyebrow">WHO I AM</span>
+                    <h2>About <span>Me</span></h2>
+                </div>
+
+                <div class="about-layout">
+                    <div class="surface-card about-story reveal">
+                        <h3>Bridging Electronics, Software &amp; Biological Science</h3>
+                        <p>
+                            Hi, I am a student pursuing a <strong>BS in Electronic Systems at IIT Madras</strong> alongside a <strong>B.Sc (Hons) in Zoology from SKBU</strong>.
+                        </p>
+                        <p>
+                            I am deeply passionate about science, technology, coding, and research. I enjoy understanding how complex systems work—from digital circuits and algorithms to natural ecosystems—and developing practical skills that turn ideas into working solutions.
+                        </p>
+                        <p>
+                            I believe continuous learning, consistency, and curiosity are the keys to growth. Whether experimenting with new web technologies, solving algorithmic challenges, or studying scientific principles, I aim to build a multidisciplinary skill set that creates real-world impact.
+                        </p>
+                    </div>
+
+                    <div class="about-cards reveal">
+                        <div class="mini-card accent-green">
+                            <div class="mini-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                            <h4>IIT Madras</h4>
+                            <p>BS in Electronic Systems — circuits, computing &amp; engineering fundamentals.</p>
+                        </div>
+                        <div class="mini-card accent-orange">
+                            <div class="mini-icon"><i class="fa-solid fa-microscope"></i></div>
+                            <h4>SKBU</h4>
+                            <p>B.Sc (Hons) in Zoology — biological systems, logic &amp; scientific inquiry.</p>
+                        </div>
+                        <div class="mini-card accent-orange">
+                            <div class="mini-icon"><i class="fa-solid fa-code"></i></div>
+                            <h4>Web &amp; Software</h4>
+                            <p>Building interactive interfaces, Python utilities, and C programs.</p>
+                        </div>
+                        <div class="mini-card accent-green">
+                            <div class="mini-icon"><i class="fa-solid fa-lightbulb"></i></div>
+                            <h4>Problem Solver</h4>
+                            <p>Regularly practicing DSA on LeetCode and strategic thinking on Chess.com.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS SECTION -->
+        <section id="skills" class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-eyebrow">TECHNICAL ARSENAL</span>
+                    <h2>My <span>Skills</span></h2>
+                </div>
+
+                <div class="skills-grid">
+                    <div class="surface-card skill-bars-card reveal">
+                        <h3>Core Languages &amp; Web Stack</h3>
+
+                        <div class="skill-row">
+                            <div class="skill-meta">
+                                <span><i class="fa-brands fa-html5"></i> HTML5 &amp; Semantic Web</span>
+                                <span class="skill-pct">95%</span>
+                            </div>
+                            <div class="progress-track">
+                                <div class="progress-fill" data-width="95%"></div>
+                            </div>
+                        </div>
+
+                        <div class="skill-row">
+                            <div class="skill-meta">
+                                <span><i class="fa-brands fa-css3-alt"></i> CSS3, Responsive UI &amp; Animations</span>
+                                <span class="skill-pct">90%</span>
+                            </div>
+                            <div class="progress-track">
+                                <div class="progress-fill" data-width="90%"></div>
+                            </div>
+                        </div>
+
+                        <div class="skill-row">
+                            <div class="skill-meta">
+                                <span><i class="fa-brands fa-python"></i> Python Programming</span>
+                                <span class="skill-pct">92%</span>
+                            </div>
+                            <div class="progress-track">
+                                <div class="progress-fill" data-width="92%"></div>
+                            </div>
+                        </div>
+
+                        <div class="skill-row">
+                            <div class="skill-meta">
+                                <span><i class="fa-solid fa-terminal"></i> C Programming</span>
+                                <span class="skill-pct">85%</span>
+                            </div>
+                            <div class="progress-track">
+                                <div class="progress-fill" data-width="85%"></div>
+                            </div>
+                        </div>
+
+                        <div class="skill-row">
+                            <div class="skill-meta">
+                                <span><i class="fa-brands fa-js"></i> JavaScript (DOM, Canvas &amp; Web Audio)</span>
+                                <span class="skill-pct">82%</span>
+                            </div>
+                            <div class="progress-track">
+                                <div class="progress-fill" data-width="82%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="surface-card tools-card reveal">
+                        <h3>Tools &amp; Focus Areas</h3>
+                        <p class="tools-sub">Technologies, platforms, and disciplines I work with regularly:</p>
+
+                        <div class="badge-cloud">
+                            <span class="tech-badge"><i class="fa-brands fa-git-alt"></i> Git &amp; GitHub</span>
+                            <span class="tech-badge"><i class="fa-solid fa-globe"></i> GitHub Pages</span>
+                            <span class="tech-badge"><i class="fa-solid fa-laptop-code"></i> VS Code</span>
+                            <span class="tech-badge orange"><i class="fa-solid fa-microchip"></i> Electronic Systems</span>
+                            <span class="tech-badge orange"><i class="fa-solid fa-wave-square"></i> Circuit Analysis</span>
+                            <span class="tech-badge"><i class="fa-solid fa-diagram-project"></i> Data Structures</span>
+                            <span class="tech-badge"><i class="fa-solid fa-flask"></i> Scientific Research</span>
+                            <span class="tech-badge orange"><i class="fa-solid fa-mobile-screen"></i> Responsive Design</span>
+                        </div>
+
+                        <div class="resume-callout">
+                            <div>
+                                <h4>Want the complete overview?</h4>
+                                <p>View or download my latest resume directly.</p>
+                            </div>
+                            <a href="assets/resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-green btn-sm">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i> Open PDF
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECTS SECTION -->
+        <section id="projects" class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-eyebrow">LIVE DEVELOPMENT</span>
+                    <h2>Featured <span>Projects</span></h2>
+                    <p>Click directly to explore live deployments, code repositories, and active profiles.</p>
+                </div>
+
+                <!-- Category Filter Buttons -->
+                <div class="filter-bar reveal">
+                    <button class="filter-btn active" data-filter="all">All Work</button>
+                    <button class="filter-btn" data-filter="web">Web Dev</button>
+                    <button class="filter-btn" data-filter="python">Python</button>
+                    <button class="filter-btn" data-filter="systems">Electronics &amp; DSA</button>
+                </div>
+
+                <div class="projects-grid">
+                    <!-- Project 1 -->
+                    <article class="surface-card project-card reveal" data-category="web">
+                        <div class="project-head">
+                            <span class="project-icon green"><i class="fa-solid fa-cloud-bolt"></i></span>
+                            <span class="project-pill green">Web Development</span>
+                        </div>
+                        <h3>Interactive Atmospheric Portfolio</h3>
+                        <p>
+                            Responsive portfolio built from scratch featuring real-time Canvas rain, forked lightning, ocean waves, synthesized Web Audio soundscapes, and Light/Dark theming.
+                        </p>
+                        <div class="project-tags">
+                            <span>HTML5</span><span>CSS3</span><span>Canvas API</span><span>Web Audio</span>
+                        </div>
+                        <div class="project-actions">
+                            <a href="https://sumankumbhakar04.github.io/" target="_blank" rel="noopener noreferrer" class="p-btn primary">
+                                <i class="fa-solid fa-up-right-from-square"></i> Live Site
+                            </a>
+                            <a href="https://github.com/Sumankumbhakar04" target="_blank" rel="noopener noreferrer" class="p-btn secondary">
+                                <i class="fa-brands fa-github"></i> Source Code
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Project 2 -->
+                    <article class="surface-card project-card reveal" data-category="python">
+                        <div class="project-head">
+                            <span class="project-icon orange"><i class="fa-brands fa-python"></i></span>
+                            <span class="project-pill orange">Python</span>
+                        </div>
+                        <h3>Python Tools &amp; Automation Suite</h3>
+                        <p>
+                            Practical Python applications and command-line utilities designed for problem-solving, file automation, and computational experiments.
+                        </p>
+                        <div class="project-tags">
+                            <span>Python</span><span>Scripting</span><span>Automation</span>
+                        </div>
+                        <div class="project-actions">
+                            <!-- Swap with your exact repository URL when ready -->
+                            <a href="https://github.com/Sumankumbhakar04?tab=repositories" target="_blank" rel="noopener noreferrer" class="p-btn primary">
+                                <i class="fa-solid fa-folder-open"></i> View Project
+                            </a>
+                            <a href="https://github.com/Sumankumbhakar04?tab=repositories" target="_blank" rel="noopener noreferrer" class="p-btn secondary">
+                                <i class="fa-brands fa-github"></i> GitHub Repo
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Project 3 -->
+                    <article class="surface-card project-card reveal" data-category="systems">
+                        <div class="project-head">
+                            <span class="project-icon green"><i class="fa-solid fa-microchip"></i></span>
+                            <span class="project-pill green">Electronic Systems</span>
+                        </div>
+                        <h3>Electronic Systems &amp; C Labs</h3>
+                        <p>
+                            Circuit analysis helpers, logic utilities, and structured C programming exercises aligned with my IIT Madras Electronic Systems coursework.
+                        </p>
+                        <div class="project-tags">
+                            <span>C</span><span>Electronics</span><span>Logic Design</span>
+                        </div>
+                        <div class="project-actions">
+                            <a href="https://github.com/Sumankumbhakar04?tab=repositories" target="_blank" rel="noopener noreferrer" class="p-btn primary">
+                                <i class="fa-solid fa-folder-open"></i> Explore Labs
+                            </a>
+                            <a href="https://github.com/Sumankumbhakar04" target="_blank" rel="noopener noreferrer" class="p-btn secondary">
+                                <i class="fa-brands fa-github"></i> GitHub
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Project 4 -->
+                    <article class="surface-card project-card reveal" data-category="systems">
+                        <div class="project-head">
+                            <span class="project-icon orange"><i class="fa-solid fa-code-branch"></i></span>
+                            <span class="project-pill orange">Algorithms</span>
+                        </div>
+                        <h3>DSA &amp; Competitive Coding Tracker</h3>
+                        <p>
+                            Consistent problem-solving in Python and C covering arrays, recursion, trees, and optimization patterns on LeetCode.
+                        </p>
+                        <div class="project-tags">
+                            <span>LeetCode</span><span>DSA</span><span>Python &amp; C</span>
+                        </div>
+                        <div class="project-actions">
+                            <a href="https://leetcode.com/u/sumankumbhakar04/" target="_blank" rel="noopener noreferrer" class="p-btn primary">
+                                <i class="fa-solid fa-laptop-code"></i> Live Profile
+                            </a>
+                            <a href="https://github.com/Sumankumbhakar04" target="_blank" rel="noopener noreferrer" class="p-btn secondary">
+                                <i class="fa-brands fa-github"></i> GitHub
+                            </a>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="center-cta reveal">
+                    <a href="https://github.com/Sumankumbhakar04?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn btn-orange">
+                        <i class="fa-brands fa-github"></i> Browse All Repositories on GitHub
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section id="contact" class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-eyebrow">GET IN TOUCH</span>
+                    <h2>Contact <span>Me</span></h2>
+                    <p>Send a message straight to my inbox or connect with me across my platforms.</p>
+                </div>
+
+                <div class="contact-layout">
+                    <!-- Direct Email Form via FormSubmit -->
+                    <form class="surface-card contact-form reveal" action="https://formsubmit.co/sumankumbhakar04@gmail.com" method="POST">
+                        <input type="hidden" name="_subject" value="New Message from Suman's Portfolio">
+                        <input type="hidden" name="_captcha" value="false">
+                        <input type="hidden" name="_template" value="table">
+
+                        <h3>Send a Direct Email</h3>
+
+                        <div class="input-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" name="name" placeholder="e.g. Alex Roy" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="email">Your Email</label>
+                            <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" name="subject" placeholder="Project / Collaboration / Hello" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="4" placeholder="Write your message here..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-orange full-width">
+                            <i class="fa-solid fa-paper-plane"></i> Send Message Now
+                        </button>
+                    </form>
+
+                    <!-- Direct Mailto + Real Branded Social Icons -->
+                    <div class="surface-card contact-connect reveal">
+                        <h3>Direct Info &amp; Socials</h3>
+                        <p>Prefer your own email app? Click below to open it directly, or follow my work on social media.</p>
+
+                        <a href="mailto:sumankumbhakar04@gmail.com" class="email-banner">
+                            <span class="email-icon"><i class="fa-solid fa-envelope"></i></span>
+                            <div>
+                                <small>Direct Email Address</small>
+                                <strong>sumankumbhakar04@gmail.com</strong>
+                            </div>
+                        </a>
+
+                        <div class="social-grid">
+                            <a href="https://github.com/Sumankumbhakar04" target="_blank" rel="noopener noreferrer" class="social-btn github">
+                                <i class="fa-brands fa-github"></i><span>GitHub</span>
+                            </a>
+                            <a href="https://www.linkedin.com/in/suman-kumbhakar/" target="_blank" rel="noopener noreferrer" class="social-btn linkedin">
+                                <i class="fa-brands fa-linkedin-in"></i><span>LinkedIn</span>
+                            </a>
+                            <a href="https://www.instagram.com/sumankumbhakar04/" target="_blank" rel="noopener noreferrer" class="social-btn instagram">
+                                <i class="fa-brands fa-instagram"></i><span>Instagram</span>
+                            </a>
+                            <a href="https://www.facebook.com/sumankumbhakar04/" target="_blank" rel="noopener noreferrer" class="social-btn facebook">
+                                <i class="fa-brands fa-facebook-f"></i><span>Facebook</span>
+                            </a>
+                            <a href="https://x.com/Suman00004" target="_blank" rel="noopener noreferrer" class="social-btn twitter">
+                                <i class="fa-brands fa-x-twitter"></i><span>X / Twitter</span>
+                            </a>
+                            <a href="https://www.youtube.com/@sumankumbhakar04" target="_blank" rel="noopener noreferrer" class="social-btn youtube">
+                                <i class="fa-brands fa-youtube"></i><span>YouTube</span>
+                            </a>
+                            <a href="https://leetcode.com/u/sumankumbhakar04/" target="_blank" rel="noopener noreferrer" class="social-btn leetcode">
+                                <i class="fa-solid fa-code"></i><span>LeetCode</span>
+                            </a>
+                            <a href="https://www.chess.com/member/sumankumbhakar04" target="_blank" rel="noopener noreferrer" class="social-btn chess">
+                                <i class="fa-solid fa-chess-knight"></i><span>Chess.com</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
 
     <footer>
-        <p>© 2026 <span>Suman Kumbhakar</span>. Built with HTML, CSS & JavaScript.</p>
+        <div class="container footer-inner">
+            <p>&copy; 2026 <strong>Suman Kumbhakar</strong>. Built with precision &amp; live atmosphere.</p>
+            <a href="#home" class="back-top" aria-label="Back to top">
+                <i class="fa-solid fa-arrow-up"></i>
+            </a>
+        </div>
     </footer>
 
     <script src="script.js"></script>
