@@ -12,12 +12,7 @@ Suman Kumbhakar
 
 **An interactive, responsive personal portfolio built with vanilla HTML, CSS, and JavaScript — featuring a real-time Canvas weather & ocean engine, synthesized Web Audio soundscapes, and White/Dark theming.**
 
-[![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
-[![CSS3](https://img.shields.io/badge/CSS3-10B981?style=for-the-badge&logo=css3&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS)
-[![JavaScript](https://img.shields.io/badge/JavaScript-F97316?style=for-the-badge&logo=javascript&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
-[![GitHub Pages](https://img.shields.io/badge/Hosted_on-GitHub_Pages-181717?style=for-the-badge&logo=github&logoColor=white)](https://sumankumbhakar04.github.io/)
-
-[🌐 Live Demo](https://sumankumbhakar04.github.io/) · [📄 View Resume](assets/resume.pdf) · [✉️ Contact Me](mailto:sumankumbhakar04@gmail.com)
+[🌐 Live Demo](https://sumankumbhakar04.github.io/potfolio/) · [📄 View Resume](assets/resume.pdf) · [✉️ Contact Me](mailto:sumankumbhakar04@gmail.com)
 
 </div>
 
